@@ -4,7 +4,7 @@ SR.register('water-surface', {
     var geo = new THREE.PlaneGeometry(340, 340, 42, 42);
     geo.rotateX(-Math.PI / 2);
     var water = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
-      color: 0x0a5a74, transparent: true, opacity: 0.86,
+      color: 0x035f85, transparent: true, opacity: 0.86,
       shininess: 60, specular: 0x8a5a3a }));
     water.position.y = 0.32;
     ctx.scene.add(water); ctx.refs.water = water;

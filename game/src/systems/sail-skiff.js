@@ -17,20 +17,28 @@ SR.register('sail-skiff', {
       0, 8.35, 0.7,  0, 2.15, -3.6,  0, 6.4, -1.5], 3));
     sailGeo.computeVertexNormals();
     var sail = new THREE.Mesh(sailGeo, SR.get('palette-materials')
-      .mat(0xf5ead2, { double: true }));
-    sail.castShadow = true; s.add(sail); ctx.refs.sail = sail;
+      .mat(0xf7cf8f, { double: true }));
+    sail.castShadow = true;
+    // sail + stripe + jib pivot on the mast so the rig trims to
+    // the wind while sailing (spread reads from astern), and lies
+    // fore-and-aft at rest on foot
+    var rig = new THREE.Group(); rig.position.set(0, 0, 0.7);
+    sail.position.z = -0.7; rig.add(sail); ctx.refs.sail = sail;
+    ctx.refs.sailRig = rig; s.add(rig);
     var stripeGeo = new THREE.BufferGeometry();
     stripeGeo.setAttribute('position', new THREE.Float32BufferAttribute([
       0.03, 6.9, 0.55,  0.03, 5.5, 0.55,  0.03, 5.55, -2.2], 3));
     stripeGeo.computeVertexNormals();
-    s.add(new THREE.Mesh(stripeGeo, SR.get('palette-materials')
-      .mat(0xd93a22, { double: true })));
+    var stripe = new THREE.Mesh(stripeGeo, SR.get('palette-materials')
+      .mat(0xd93a22, { double: true }));
+    stripe.position.z = -0.7; rig.add(stripe);
     var jibGeo = new THREE.BufferGeometry();
     jibGeo.setAttribute('position', new THREE.Float32BufferAttribute([
       0, 7.6, 0.7,  0, 2.0, 0.9,  0, 2.1, 4.6], 3));
     jibGeo.computeVertexNormals();
-    s.add(new THREE.Mesh(jibGeo, SR.get('palette-materials')
-      .mat(0xffd9a8, { double: true })));
+    var jib = new THREE.Mesh(jibGeo, SR.get('palette-materials')
+      .mat(0xffd9a8, { double: true }));
+    jib.position.z = -0.7; rig.add(jib);
     s.add(g.box(0.95, 0.95, 0.95, 0xb34a32, -0.5, 1.85, -2.2));
     s.add(g.box(0.8, 0.8, 0.8, 0x7fd4c1, 0.55, 1.75, -2.5));
     s.add(g.cyl(0.34, 0.38, 0.95, 0xffc24d, 0.6, 1.85, -1.2, 9));
@@ -47,5 +55,7 @@ SR.register('sail-skiff', {
     s.rotation.z = Math.sin(t * 0.9) * 0.045;
     s.rotation.x = Math.sin(t * 1.1 + 1) * 0.03;
     if (ctx.refs.skiffFlag) ctx.refs.skiffFlag.rotation.y = Math.sin(t * 4.2) * 0.4;
+    if (ctx.refs.sailRig) ctx.refs.sailRig.rotation.y =
+      ctx.state.mode === 'sail' ? 0.2 + Math.sin(t * 1.7) * 0.05 : 0;
   }
 });

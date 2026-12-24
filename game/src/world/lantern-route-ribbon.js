@@ -34,21 +34,42 @@ SR.register('lantern-route-ribbon', {
       p.lamp.material.emissive.setHex(flooded ? 0x7e1f0e : 0xffa62e);
     });
   },
-  drawRoute: function (ctx, points) {
+  drawRoute: function (ctx, points, surface) {
     var grp = ctx.refs.routeGroup;
     while (grp.children.length) grp.remove(grp.children[0]);
     var g = SR.get('geometry-helpers');
     var d = SR.get('world-data');
+    // Route markers HUG the surface they cross: flat orange discs on
+    // the causeway deck / island slope, or flat on the water when
+    // sailing. Never floating balls.
+    function surfY(x, z) {
+      if (surface === 'water') return 0.58;
+      return SR.clamp(Math.max(1.62, d.heightAt(x, z) + 0.32), 1.62, 4.4);
+    }
     var curve = new THREE.CatmullRomCurve3(points.map(function (p) {
-      return new THREE.Vector3(p[0],
-        SR.clamp(d.heightAt(p[0], p[1]) + 2.2, 2.7, 4.8), p[1]);
+      return new THREE.Vector3(p[0], surfY(p[0], p[1]), p[1]);
     }));
-    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 0.46, 7),
-      SR.get('palette-materials').mat(0x2ee6c8, { emissive: 0x12b89a, glow: 1.15 }));
+    var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 72, 0.3, 7),
+      SR.get('palette-materials').mat(0xe65100, { emissive: 0xa63a00, glow: 0.6 }));
     grp.add(tube);
-    for (var i = 0; i <= 16; i++) {
-      var p = curve.getPoint(i / 16);
-      grp.add(g.ball(0.72, 0x2ee6c8, p.x, p.y + 0.3, p.z, 1.0));
+    // Flat saturated-orange discs + small flat chevrons lying on the
+    // surface: direction reads in 3 seconds, nothing balloons up
+    // over the keeper.
+    for (var i = 0; i <= 15; i++) {
+      var t = i / 15, p = curve.getPoint(t);
+      var dot = g.ball(1.38, 0xff5a00, p.x, p.y + 0.1, p.z, 0.6);
+      dot.scale.set(1, 0.3, 1);
+      grp.add(dot);
+      if (i % 3 === 1 && i < 15) {
+        var tan = curve.getTangent(t);
+        var chev = g.cone(0.85, 1.9, 0xff5a00, p.x, p.y + 0.1, p.z, 4);
+        chev.material = SR.get('palette-materials').mat(0xd94f04,
+          { emissive: 0x9c3802, glow: 0.6 });
+        chev.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
+          new THREE.Vector3(tan.x, 0, tan.z).normalize());
+        chev.scale.set(1, 1, 0.32);
+        grp.add(chev);
+      }
     }
   }
 });

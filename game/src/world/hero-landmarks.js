@@ -3,21 +3,26 @@
 SR.register('hero-landmarks', {
   build: function (ctx) {
     var g = SR.get('geometry-helpers'), d = SR.get('world-data');
-    // Whale skeleton on Whale Holm: rib arcs + spine + skull
+    // Whale Rib Arch: a giant skeleton gate standing in the channel
+    // south-west of Whalebone, spine aimed at the village light, so
+    // the sailing route to Whalebone passes UNDER the nested ribs
+    // (mast clears the apex). Feet stand in open water both sides.
     var whale = new THREE.Group();
-    whale.position.set(-37, d.heightAt(-37, -32) - 0.2, -32);
-    whale.rotation.y = 0.9;
-    whale.scale.setScalar(1.55);
+    whale.position.set(-41, d.heightAt(-41, -35) - 0.2, -35);
+    whale.rotation.y = -0.686;
+    whale.scale.set(1.2, 2.9, 2.9);
     for (var i = 0; i < 9; i++) {
-      var rib = new THREE.Mesh(new THREE.TorusGeometry(4.4 - Math.abs(i - 4) * 0.4, 0.3, 7, 16, Math.PI),
+      var rib = new THREE.Mesh(new THREE.TorusGeometry(4.4 - Math.abs(i - 4) * 0.4, 0.19, 7, 20, Math.PI),
         SR.get('palette-materials').mat(0xf2ead8));
       rib.position.set(-7.2 + i * 1.8, 0.2, 0); rib.rotation.y = Math.PI / 2;
       rib.castShadow = true; whale.add(rib);
     }
-    var spine = g.cyl(0.42, 0.42, 17, 0xe8e0cc, 0, 4.15, 0, 7);
+    var spine = g.cyl(0.2, 0.2, 17, 0xe8e0cc, 0, 4.15, 0, 7);
     spine.rotation.z = Math.PI / 2; whale.add(spine);
-    var skull = g.box(3.8, 1.8, 2.5, 0xf5efdd, 9.9, 1.2, 0); whale.add(skull);
-    whale.add(g.box(3.0, 0.55, 1.9, 0xe8e0cc, 10.3, 0.28, 0));
+    // skull kept low/wide against the tall rib scale: a gatepost at
+    // the village end of the channel, never a wall across the route
+    var skull = g.box(3.8, 0.85, 1.5, 0xf5efdd, 9.9, 0.75, 0); whale.add(skull);
+    whale.add(g.box(3.0, 0.3, 1.15, 0xe8e0cc, 10.3, 0.18, 0));
     ctx.scene.add(whale); ctx.refs.whale = whale;
     // Windmill on Mill Holm, sails turning
     var mill = new THREE.Group();
@@ -40,7 +45,7 @@ SR.register('hero-landmarks', {
         40 + (p % 3) * 6, 1.15, 12 + Math.floor(p / 3) * 7, 18);
       ctx.scene.add(pan);
     }
-    [[8, -14, 9], [-52, -44, 11], [18, 52, 7]].forEach(function (sp) {
+    [[8, -14, 9], [-61, -52, 11], [18, 52, 7]].forEach(function (sp) {
       ctx.scene.add(g.cone(2.6, sp[2], 0x7a6a80, sp[0], sp[2] / 2 - 0.5, sp[1], 7));
       ctx.scene.add(g.ball(0.55, 0xffc24d, sp[0], sp[2] - 0.2, sp[1], 1.6));
     });

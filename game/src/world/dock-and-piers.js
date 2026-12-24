@@ -4,7 +4,9 @@ SR.register('dock-and-piers', {
     var d = SR.get('world-data'), g = SR.get('geometry-helpers');
     ctx.refs.docks = {};
     d.ISLANDS.slice(0, 8).forEach(function (isl, i) {
-      var ang = i * 0.9 + 0.6;
+      // Whalebone dock on the east shore: the south-west channel is
+      // the Whale Rib Arch sailing gate, kept clear of piers.
+      var ang = isl.id === 'whale' ? -0.5 : i * 0.9 + 0.6;
       var x = isl.x + Math.cos(ang) * isl.r * 0.92;
       var z = isl.z + Math.sin(ang) * isl.r * 0.92;
       var grp = new THREE.Group(); grp.position.set(x, 0.55, z);

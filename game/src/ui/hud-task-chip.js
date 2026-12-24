@@ -1,4 +1,4 @@
-// Task chip, top-left: what to carry, where, before when.
+// Task chip, top-left: contract cargo, destination district, deadline.
 SR.register('hud-task-chip', {
   build: function (ctx) {
     var el = document.createElement('div');
@@ -9,14 +9,18 @@ SR.register('hud-task-chip', {
   refresh: function (ctx) {
     var st = ctx.state, el = ctx.refs.taskChip; if (!el) return;
     var task = st.task;
-    el.innerHTML = '<div class="kicker">TASK &middot; DAY ' + st.day + '/3 &middot; ' +
-      SR.get('tide-clock').TIDES[st.tide].toUpperCase() + '</div>' +
+    var district = task
+      ? SR.get('district-registry').ofVillage(task).name : '';
+    el.innerHTML = '<div class="kicker">DAY ' + st.day +
+      '/3 &middot; ' + SR.get('tide-clock').TIDES[st.tide].toUpperCase() +
+      '</div>' +
       '<div class="task">' + (task
-        ? 'Carry ' + task.need + ' to ' + task.name
+        ? 'Carry ' + (st.cargoType || task.need) + ' to ' + task.name
         : 'Choose a contract (B)') + '</div>' +
       '<div class="sub">' + (task
-        ? 'Cargo ' + st.cargo + ' &middot; pay ' + task.pay + ' salvage &middot; ' +
+        ? district + ' &middot; cargo ' + st.cargo + ' &middot; pay ' +
+          (st.contractPay || task.pay) + ' salvage &middot; ' +
           st.delivered.length + '/6 villages lit'
-        : '6 lighthouse villages wait before the storm') + '</div>';
+        : '24 contracts, 36 villagers, 3 days to the storm') + '</div>';
   }
 });

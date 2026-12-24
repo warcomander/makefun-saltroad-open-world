@@ -24,18 +24,18 @@ SR.register('villagers-celebration', {
       return v;
     }
     // celebration arc at Lantern Head, facing the arriving keeper
-    villager(31.8, -17.8, 0x17616e, 2.6, 1.5);
-    villager(36.8, -18.2, 0xd9a84d, 2.9, 1.45);
-    villager(30.6, -20.6, 0xb34a32, 2.3, 1.4);
-    villager(38.4, -20.8, 0x7fd4c1, 3.1, 1.35);
-    villager(33.4, -22.6, 0xf2e2c4, 2.7, 1.3);
+    villager(30.0, -15.2, 0x17616e, 2.6, 1.8);
+    villager(33.2, -16.6, 0xd9a84d, 2.9, 1.75);
+    villager(28.2, -17.8, 0xb34a32, 2.3, 1.7);
+    villager(35.2, -19.2, 0x7fd4c1, 3.1, 1.65);
+    villager(31.2, -19.6, 0xf2e2c4, 2.7, 1.6);
     // greeters at two other docks
     villager(-13.5, 5.5, 0x17616e, 1.2, 1.25);
     villager(4.5, 26.5, 0xd9a84d, 0.4, 1.25);
     villager(-27.5, -22.5, 0xf2e2c4, 2.0, 1.25);
     // bunting between two poles over the celebration
-    var p1 = new THREE.Vector3(31.5, Math.max(d.heightAt(31.5, -19), 0.55), -19);
-    var p2 = new THREE.Vector3(40, Math.max(d.heightAt(40, -23), 0.55), -23);
+    var p1 = new THREE.Vector3(28.5, Math.max(d.heightAt(28.5, -17.5), 0.55), -17.5);
+    var p2 = new THREE.Vector3(36.5, Math.max(d.heightAt(36.5, -21), 0.55), -21);
     [p1, p2].forEach(function (p) {
       ctx.scene.add(g.cyl(0.09, 0.12, 6.4, 0x4a3524, p.x, p.y + 3.2, p.z, 7));
       ctx.scene.add(g.ball(0.34, 0xffb03a, p.x, p.y + 6.6, p.z, 1.2));

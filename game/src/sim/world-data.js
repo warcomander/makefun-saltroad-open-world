@@ -60,7 +60,7 @@ SR.register('world-data', (function () {
   });
   // Hand-place the three hero landmarks the screenshots lean on.
   LANDMARKS[0].x = 38; LANDMARKS[0].z = -30; LANDMARKS[0].island = 'lantern';
-  LANDMARKS[1].x = -30; LANDMARKS[1].z = -26; LANDMARKS[1].island = 'whale';
+  LANDMARKS[1].x = -41; LANDMARKS[1].z = -35; LANDMARKS[1].island = 'whale';
   LANDMARKS[2].x = 2; LANDMARKS[2].z = 30; LANDMARKS[2].island = 'mill';
   function island(id) { return ISLANDS.filter(function (i) { return i.id === id; })[0]; }
   function heightAt(x, z) {

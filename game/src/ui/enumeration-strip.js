@@ -1,11 +1,11 @@
-// Bottom strip: the title numbers, proven in data, always on screen.
+// Bottom-right count strip: the title numbers, proven in data.
 SR.register('enumeration-strip', {
   build: function (ctx) {
     var el = document.createElement('div');
     el.id = 'strip'; el.className = 'panel';
-    el.innerHTML = '<b>288</b> ROUTES &middot; <b>9</b> SLUICES &middot; ' +
-      '<b>36</b> LANDMARKS &middot; <b>12</b> CROSSINGS &middot; <b>6</b> TIDES &middot; ' +
-      '<b>4</b> WINDS &middot; <b>3</b> DAYS TO THE STORM';
+    el.innerHTML = '<b>288</b> ROUTES &middot; <b>24</b> CONTRACTS &middot; ' +
+      '<b>36</b> LANDMARKS &middot; <b>6</b> DISTRICTS &middot; ' +
+      '<b>36</b> VILLAGERS &middot; <b>9</b> SLUICES';
     ctx.hud.appendChild(el);
   }
 });

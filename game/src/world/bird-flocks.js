@@ -3,7 +3,7 @@
 SR.register('bird-flocks', {
   build: function (ctx) {
     ctx.refs.birds = [];
-    var mat = SR.get('palette-materials').mat(0x26313d);
+    var mat = SR.get('palette-materials').mat(0x4a5a6e);
     var centres = [[-16, 8], [38, -26], [8, -6], [2, 30], [-30, -26], [44, 16]];
     for (var i = 0; i < 30; i++) {
       var bird = new THREE.Group();
@@ -12,10 +12,10 @@ SR.register('bird-flocks', {
       var wl = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.07, 0.5), mat);
       wl.position.x = -1.0; bird.add(wl);
       var wr = wl.clone(); wr.position.x = 1.0; bird.add(wr);
-      bird.scale.setScalar(1.55);
+      bird.scale.setScalar(0.5);
       var c = centres[i % centres.length];
       bird.userData = { wl: wl, wr: wr, phase: i * 1.37,
-        cx: c[0], cz: c[1], r: 13 + (i % 5) * 4, h: 19 + (i % 4) * 3 };
+        cx: c[0], cz: c[1], r: 24 + (i % 5) * 6, h: 30 + (i % 4) * 4 };
       ctx.scene.add(bird); ctx.refs.birds.push(bird);
     }
   },

@@ -54,39 +54,42 @@ SR.register('keeper-character', {
     scarf.position.set(0, 3.36, 0.12); scarf.rotation.x = Math.PI / 2; k.add(scarf);
     var scarfTail = g.box(0.38, 1.3, 0.13, 0xffb03a, -0.66, 2.74, 0.78);
     scarfTail.rotation.z = 0.24; k.add(scarfTail);
-    // head: warm skin, nose, eyes, white brows + beard, hood behind
-    k.add(g.ball(0.58, 0xe9a06b, 0, 3.8, 0.18));
-    k.add(g.ball(0.16, 0xe9a06b, -0.56, 3.78, 0.18));
-    k.add(g.ball(0.16, 0xe9a06b, 0.56, 3.78, 0.18));
-    var nose = g.cone(0.15, 0.42, 0xdd8f52, 0, 3.72, 0.8, 8);
-    nose.rotation.x = Math.PI / 2; k.add(nose);
-    k.add(g.ball(0.105, 0x1d2733, -0.22, 3.9, 0.68));
-    k.add(g.ball(0.105, 0x1d2733, 0.22, 3.9, 0.68));
-    var browL = g.box(0.34, 0.1, 0.1, 0xf2ead8, -0.24, 4.08, 0.66);
-    browL.rotation.z = 0.22; k.add(browL);
-    var browR = g.box(0.34, 0.1, 0.1, 0xf2ead8, 0.24, 4.08, 0.66);
-    browR.rotation.z = -0.22; k.add(browR);
-    k.add(g.ball(0.27, 0xf2ead8, -0.32, 3.46, 0.48));
-    k.add(g.ball(0.27, 0xf2ead8, 0.32, 3.46, 0.48));
-    var beard = g.cone(0.44, 1.15, 0xf2ead8, 0, 3.18, 0.56, 9);
-    beard.rotation.x = Math.PI; k.add(beard);
-    k.add(g.box(0.52, 0.16, 0.18, 0xf2ead8, 0, 3.56, 0.72));
-    var hood = g.cone(0.8, 1.45, 0x8c2410, 0, 4.42, -0.42, 12);
-    hood.rotation.x = -0.42; k.add(hood);
+    // head group on a neck pivot, so staging can turn the face
+    // (eyes, brows, white beard) toward camera while the body keeps
+    // striding along the route — never a faceless red lump from behind.
+    var head = new THREE.Group(); head.position.set(0, 3.3, 0.1); k.add(head);
+    head.add(g.ball(0.58, 0xe9a06b, 0, 0.5, 0.08));
+    head.add(g.ball(0.16, 0xe9a06b, -0.56, 0.48, 0.08));
+    head.add(g.ball(0.16, 0xe9a06b, 0.56, 0.48, 0.08));
+    var nose = g.cone(0.15, 0.42, 0xdd8f52, 0, 0.42, 0.7, 8);
+    nose.rotation.x = Math.PI / 2; head.add(nose);
+    head.add(g.ball(0.12, 0x1d2733, -0.22, 0.6, 0.58));
+    head.add(g.ball(0.12, 0x1d2733, 0.22, 0.6, 0.58));
+    var browL = g.box(0.36, 0.11, 0.1, 0xf2ead8, -0.24, 0.78, 0.56);
+    browL.rotation.z = 0.22; head.add(browL);
+    var browR = g.box(0.36, 0.11, 0.1, 0xf2ead8, 0.24, 0.78, 0.56);
+    browR.rotation.z = -0.22; head.add(browR);
+    head.add(g.ball(0.3, 0xf2ead8, -0.34, 0.16, 0.38));
+    head.add(g.ball(0.3, 0xf2ead8, 0.34, 0.16, 0.38));
+    var beard = g.cone(0.5, 1.3, 0xf2ead8, 0, -0.18, 0.46, 9);
+    beard.rotation.x = Math.PI; head.add(beard);
+    head.add(g.box(0.56, 0.17, 0.18, 0xf2ead8, 0, 0.26, 0.62));
+    var hood = g.cone(0.8, 1.45, 0x8c2410, 0, 1.12, -0.52, 12);
+    hood.rotation.x = -0.42; head.add(hood);
     var hoodRim = new THREE.Mesh(new THREE.TorusGeometry(0.64, 0.17, 9, 20),
       pal.mat(0xd93a22));
-    hoodRim.position.set(0, 3.98, 0.3); hoodRim.rotation.x = 0.32; k.add(hoodRim);
-    var hoodFlop = g.cone(0.3, 0.85, 0xb92c12, 0.34, 4.78, -0.72, 8);
-    hoodFlop.rotation.z = -0.85; hoodFlop.rotation.x = -0.4; k.add(hoodFlop);
-    k.add(g.ball(0.15, 0xffc24d, 0.66, 4.55, -0.86, 0.5));
+    hoodRim.position.set(0, 0.68, 0.2); hoodRim.rotation.x = 0.32; head.add(hoodRim);
+    var hoodFlop = g.cone(0.3, 0.85, 0xb92c12, 0.34, 1.48, -0.82, 8);
+    hoodFlop.rotation.z = -0.85; hoodFlop.rotation.x = -0.4; head.add(hoodFlop);
+    head.add(g.ball(0.15, 0xffc24d, 0.66, 1.25, -0.96, 0.5));
     // LEFT arm raised high, holding the lit lantern up
     var armL = new THREE.Group(); armL.position.set(-0.78, 3.08, 0.1);
-    limb(armL, 0, 0, 0, -0.72, 0.68, 0.34, 0.26, 0xd93a22);
-    limb(armL, -0.72, 0.68, 0.34, -0.98, 1.58, 0.6, 0.21, 0xb92c12);
-    armL.add(g.ball(0.27, 0xffc24d, -0.9, 1.34, 0.54));
-    armL.add(g.ball(0.25, 0xe9a06b, -0.98, 1.62, 0.62));
-    limb(armL, -0.98, 1.6, 0.62, -0.98, 1.38, 0.62, 0.045, 0x2c3440);
-    var lamp = new THREE.Group(); lamp.position.set(-0.98, 0.88, 0.62);
+    limb(armL, 0, 0, 0, -0.85, 0.72, 0.05, 0.26, 0xd93a22);
+    limb(armL, -0.85, 0.72, 0.05, -1.5, 2.05, 0.18, 0.21, 0xb92c12);
+    armL.add(g.ball(0.27, 0xffc24d, -1.4, 1.78, 0.16));
+    armL.add(g.ball(0.25, 0xe9a06b, -1.5, 2.08, 0.2));
+    limb(armL, -1.5, 2.06, 0.2, -1.5, 1.84, 0.2, 0.045, 0x2c3440);
+    var lamp = new THREE.Group(); lamp.position.set(-1.5, 1.34, 0.2);
     lamp.add(g.cone(0.52, 0.42, 0x2c3440, 0, 0.52, 0, 4));
     lamp.add(g.box(0.72, 0.14, 0.72, 0x2c3440, 0, -0.48, 0));
     [[-0.32, -0.32], [0.32, -0.32], [-0.32, 0.32], [0.32, 0.32]].forEach(function (c) {
@@ -121,7 +124,7 @@ SR.register('keeper-character', {
     k.traverse(function (o) { if (o.isMesh) o.castShadow = true; });
     k.scale.setScalar(1.6);
     ctx.scene.add(k);
-    ctx.refs.keeper = k; ctx.refs.keeperParts =
-      { armL: armL, armR: armR, bootL: bootL, bootR: bootR, scarfTail: scarfTail, lampCore: lampCore, pennant: pennant };
+    ctx.refs.keeper = k; ctx.refs.keeperHead = head; ctx.refs.keeperParts =
+      { armL: armL, armR: armR, bootL: bootL, bootR: bootR, scarfTail: scarfTail, lampCore: lampCore, pennant: pennant, head: head };
   }
 });

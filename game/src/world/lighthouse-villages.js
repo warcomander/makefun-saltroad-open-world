@@ -6,14 +6,15 @@ SR.register('lighthouse-villages', {
     d.VILLAGES.forEach(function (v, vi) {
       var isl = d.island(v.island), baseY = d.heightAt(isl.x, isl.z);
       var grp = new THREE.Group(); grp.position.set(isl.x, baseY - 0.4, isl.z);
-      var tall = v.id === 'v-lantern' ? 15 : 10.5;
+      var tall = v.id === 'v-lantern' ? 18.8 : 12.5;
+      var fat = v.id === 'v-lantern' ? 1.45 : 1.1;
       for (var s = 0; s < 5; s++) {
-        grp.add(g.cyl(1.55 - s * 0.16, 1.7 - s * 0.16, tall / 5,
+        grp.add(g.cyl((1.55 - s * 0.16) * fat, (1.7 - s * 0.16) * fat, tall / 5,
           s % 2 ? 0xd93a22 : 0xf5ead2, 0, (s + 0.5) * tall / 5, 0, 12));
       }
-      grp.add(g.cyl(1.05, 1.05, 1.5, 0x2c3440, 0, tall + 0.7, 0, 10));
-      var lamp = g.ball(0.72, 0xffb84d, 0, tall + 0.7, 0, 1.2); grp.add(lamp);
-      grp.add(g.cone(1.45, 1.7, 0x8c2f1e, 0, tall + 2.2, 0, 10));
+      grp.add(g.cyl(1.05 * fat, 1.05 * fat, 1.7, 0x2c3440, 0, tall + 0.8, 0, 10));
+      var lamp = g.ball(0.85 * fat, 0xffb84d, 0, tall + 0.8, 0, 1.5); grp.add(lamp);
+      grp.add(g.cone(1.5 * fat, 2.0, 0x8c2f1e, 0, tall + 2.6, 0, 10));
       var beam = new THREE.Mesh(new THREE.ConeGeometry(3.2, 26, 12, 1, true),
         new THREE.MeshBasicMaterial({ color: 0xffd97a, transparent: true,
           opacity: 0.13, side: THREE.DoubleSide, depthWrite: false }));

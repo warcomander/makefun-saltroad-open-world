@@ -6,8 +6,8 @@ SR.register('island-heightfield', {
     var geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
     geo.rotateX(-Math.PI / 2);
     var pos = geo.attributes.position, cols = [];
-    var sand = new THREE.Color(0xd9a85e), grass = new THREE.Color(0x2a7030),
-        deep = new THREE.Color(0x1d5c2e), rock = new THREE.Color(0x7d6a58),
+    var sand = new THREE.Color(0xe0a84e), grass = new THREE.Color(0x1f7a26),
+        deep = new THREE.Color(0x14632a), rock = new THREE.Color(0x7d6a58),
         salt = new THREE.Color(0xf2ead8), bed = new THREE.Color(0x1d5a66),
         c = new THREE.Color();
     for (var i = 0; i < pos.count; i++) {
