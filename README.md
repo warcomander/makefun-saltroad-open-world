@@ -19,3 +19,4 @@ WASD walk/sail, drag mouse for camera, E board skiff / work a sluice,
 B contracts, T tide atlas, M sound.
 
 Built with Three.js (vendored, MIT). Game code MIT, see LICENSE.
+Every route home is priced by the tide you chose to drain.
