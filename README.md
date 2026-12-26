@@ -25,3 +25,8 @@ WASD walk/row, drag mouse for camera, E board longboat / work a sluice,
 B contracts, T tide atlas, M sound.
 
 Built with Three.js (vendored, MIT). Game code MIT, see LICENSE.
+Round 3 fix: the cover is now the longboat mid-turn at speed, keeper
+standing in the bow with a raised lantern, route chevrons running to
+Millreach under a short banner — drain it, flood the road home.
+The abstract node map and the static hero shot are gone from the cover;
+the four screenshots are four gameplay moments, no menu.
