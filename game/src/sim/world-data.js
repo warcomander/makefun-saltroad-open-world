@@ -18,8 +18,8 @@ SR.register('world-data', (function () {
     { id: 'v-lantern', island: 'lantern', name: 'Lantern Head', need: 'lamp oil',   cargo: 6, pay: 90,  hue: '#ffb347', sky: '#ff9a5c' },
     { id: 'v-brine',   island: 'brine',   name: 'Brinewick',    need: 'medicine',   cargo: 4, pay: 65,  hue: '#7fd4c1', sky: '#8fd0e8' },
     { id: 'v-mill',    island: 'mill',    name: 'Millreach',    need: 'lamp oil',   cargo: 5, pay: 70,  hue: '#f2d38a', sky: '#ffd98a' },
-    { id: 'v-whale',   island: 'whale',   name: 'Whalebone',    need: 'medicine',   cargo: 8, pay: 120, hue: '#e8e3d5', sky: '#c9b8e8' },
-    { id: 'v-salt',    island: 'salt',    name: 'Saltmarsh',    need: 'lamp oil',   cargo: 7, pay: 105, hue: '#ffffff', sky: '#ffb3c8' },
+    { id: 'v-whale',   island: 'whale',   name: 'Rootgate',    need: 'medicine',   cargo: 8, pay: 120, hue: '#e8e3d5', sky: '#c9b8e8' },
+    { id: 'v-salt',    island: 'salt',    name: 'Lotusmarsh',    need: 'lamp oil',   cargo: 7, pay: 105, hue: '#ffffff', sky: '#ffb3c8' },
     { id: 'v-ember',   island: 'ember',   name: 'Emberfall',    need: 'medicine',   cargo: 9, pay: 150, hue: '#ff7a59', sky: '#ff8a6b' }
   ];
   // 12 crossings: the causeways a keeper can walk when the tide allows.
@@ -39,14 +39,14 @@ SR.register('world-data', (function () {
              gate: ['A', 'B', 'C'][i % 3], open: i === 1 };
   });
   var LANDMARK_NAMES = [
-    'Lantern Head Light', 'Whale Rib Arch', 'Millreach Windmill', 'Ember Peak',
-    'Salt Pan Mirror', 'Gull Spire', 'Brine Bell Tower', 'Far Holm Beacon',
-    'Keeper Stone Circle', 'Drowned Chapel', 'Tide Organ', 'Salt Stack',
-    'Old Ferry Wreck', 'Lantern Stair', 'Cormorant Roost', 'Amber Arch',
-    'Sluice Keeper Hut', 'Storm Bell', 'Glass Dune', 'Eel Trap Rows',
-    'White Cliff Face', 'Harbour Crane', 'Moon Pool', 'Rust Anchor',
-    'Singing Stones', 'Fog Horn Post', 'Kelp Forest Gate', 'Salt Kiln',
-    'Gannet Colony', 'Tide Mill Wheel', 'Lantern Graveyard', 'Basalt Teeth',
+    'Banyan Lantern Tree', 'Mangrove Root Gate', 'Millreach Waterwheel', 'Kapok Giant',
+    'Lotus Mirror Pond', 'Palm Spire', 'Brine Bell Tower', 'Far Holm Beacon',
+    'Banana Grove Circle', 'Drowned Stilt Chapel', 'Tide Organ', 'Bamboo Stack',
+    'Old Ferry Wreck', 'Lantern Stair', 'Egret Roost', 'Amber Arch',
+    'Sluice Keeper Hut', 'Storm Bell', 'Firefly Hollow', 'Eel Trap Rows',
+    'Root Cliff Face', 'Harbour Crane', 'Moon Pool', 'Rust Anchor',
+    'Singing Stones', 'Fog Horn Post', 'Fern Forest Gate', 'Clay Kiln',
+    'Egret Colony', 'Tide Mill Wheel', 'Lantern Graveyard', 'Root Teeth',
     'Driftwood Throne', 'Pearl Oyster Beds', 'Wind Harp', 'Last Lantern'
   ];
   var LANDMARK_TYPES = ['lighthouse', 'whale', 'windmill', 'peak', 'saltpan',
@@ -60,7 +60,7 @@ SR.register('world-data', (function () {
   });
   // Hand-place the three hero landmarks the screenshots lean on.
   LANDMARKS[0].x = 38; LANDMARKS[0].z = -30; LANDMARKS[0].island = 'lantern';
-  LANDMARKS[1].x = -41; LANDMARKS[1].z = -35; LANDMARKS[1].island = 'whale';
+  LANDMARKS[1].x = -30; LANDMARKS[1].z = -26; LANDMARKS[1].island = 'whale';
   LANDMARKS[2].x = 2; LANDMARKS[2].z = 30; LANDMARKS[2].island = 'mill';
   function island(id) { return ISLANDS.filter(function (i) { return i.id === id; })[0]; }
   function heightAt(x, z) {

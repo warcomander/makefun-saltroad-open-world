@@ -1,4 +1,4 @@
-// The contract ledger: 24 pictured contracts = 6 lighthouse villages
+// The contract ledger: 24 pictured contracts = 6 banyan-lantern villages
 // x 4 cargoes (lamp oil, medicine, salt cakes, storm rope). Each one
 // has its own cargo weight, pay, deadline day and route risk, priced
 // from the village distance and the district hazard. The mission

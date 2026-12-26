@@ -9,8 +9,8 @@
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputEncoding = THREE.sRGBEncoding;
-  renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.02;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.14;
   document.getElementById('gl').appendChild(renderer.domElement);
   var scene = new THREE.Scene();
   var camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 700);
@@ -25,8 +25,8 @@
   ctx.refreshHud = function () {
     SR.get('hud-task-chip').refresh(ctx);
     SR.get('hud-gauges').refresh(ctx);
-    SR.get('minimap-matches-world').draw(ctx);
     SR.get('compass-strip').refresh(ctx);
+    SR.get('minimap-matches-world').draw(ctx);
   };
   ctx.placeKeeper = function (x, z, yaw, y) {
     var d = SR.get('world-data');
@@ -75,7 +75,6 @@
       SR.get('sluice-flood-ledger').apply(st, sluiceId);
       SR.get('sluice-gates').setOpen(ctx, sluiceId, true);
       SR.get('causeway-ribbons').setFlooded(ctx, st.drained, false);
-      SR.get('causeway-ribbons').setBanked(ctx, st.drained, true);
       SR.get('causeway-ribbons').setFlooded(ctx, st.floodedHome, true);
       st.hour += 0.7; st.oil = Math.max(0, st.oil - 6);
       ctx.toast('Drained ahead. The road home is under water now.');
@@ -180,7 +179,7 @@
         sluices: SR.get('world-data').counts.sluices,
         crossings: SR.get('world-data').counts.crossings,
         contracts: SR.get('contract-ledger-24').all().length,
-        districts: SR.get('district-registry').count,
+        districts: SR.get('district-registry').DISTRICTS.length,
         villagers: SR.get('villager-roster-36').all().length,
         touched: SR.touched.slice() };
     }

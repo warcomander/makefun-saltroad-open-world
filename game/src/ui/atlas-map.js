@@ -5,7 +5,7 @@ SR.register('atlas-map', {
     ov.className = 'overlay'; ov.id = 'atlas-overlay';
     ov.innerHTML = '<div class="sheet" id="atlas-sheet">' +
       '<div class="kicker">TIDE ATLAS &middot; MAP = THE WORLD</div>' +
-      '<h2>288 routes &middot; 24 contracts &middot; 6 districts &middot; 36 landmarks</h2>' +
+      '<h2>12 crossings &times; 6 tides &times; 4 winds = 288 routes</h2>' +
       '<canvas id="atlas-canvas" width="900" height="430"></canvas>' +
       '<div class="meta" id="atlas-note"></div>' +
       '<button class="big" id="atlas-close">Back to the road (T)</button></div>';

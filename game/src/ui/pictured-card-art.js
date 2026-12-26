@@ -5,26 +5,31 @@ SR.register('pictured-card-art', {
     var c = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
     var grad = c.createLinearGradient(0, 0, 0, H);
     grad.addColorStop(0, village.sky); grad.addColorStop(0.65, '#ffd9a8');
-    grad.addColorStop(1, '#1d7a8c');
+    grad.addColorStop(1, '#067a5e');
     c.fillStyle = grad; c.fillRect(0, 0, W, H);
     c.fillStyle = '#ffe3a3'; c.beginPath(); c.arc(W * 0.8, H * 0.24, 13, 0, 7); c.fill();
-    c.fillStyle = '#175d73'; c.fillRect(0, H * 0.72, W, H * 0.28);
+    c.fillStyle = '#045c4c'; c.fillRect(0, H * 0.72, W, H * 0.28);
     c.fillStyle = '#5d9c52'; c.beginPath();
     c.ellipse(W * 0.5, H * 0.78, W * 0.42, H * 0.2, 0, 0, 7); c.fill();
-    // lighthouse
+    // banyan lantern tree
     var lx = W * 0.5, ly = H * 0.74;
-    for (var s = 0; s < 4; s++) {
-      c.fillStyle = s % 2 ? '#d93a22' : '#f5ead2';
-      c.fillRect(lx - 7 + s, ly - 14 - s * 13, 14 - s * 2, 13);
-    }
-    c.fillStyle = '#ffd97a'; c.beginPath(); c.arc(lx, ly - 72, 7, 0, 7); c.fill();
+    c.fillStyle = '#5d4028'; c.fillRect(lx - 5, ly - 52, 10, 52);
+    c.fillStyle = '#0d6e2e'; c.beginPath();
+    c.ellipse(lx, ly - 62, 34, 17, 0, 0, 7); c.fill();
+    c.fillStyle = '#1e9e3a'; c.beginPath();
+    c.ellipse(lx - 16, ly - 52, 20, 11, 0, 0, 7); c.fill();
+    c.fillStyle = '#ffd97a';
+    [[-26, -48], [0, -44], [26, -48], [-12, -40], [14, -40]].forEach(function (p) {
+      c.beginPath(); c.arc(lx + p[0], ly + p[1], 4, 0, 7); c.fill();
+    });
+    c.beginPath(); c.arc(lx, ly - 72, 7, 0, 7); c.fill();
     c.fillStyle = 'rgba(255,217,122,0.35)';
     c.beginPath(); c.moveTo(lx, ly - 72); c.lineTo(W * 0.98, ly - 92);
     c.lineTo(W * 0.98, ly - 52); c.closePath(); c.fill();
     // houses
     [[0.24, 0.74], [0.7, 0.76], [0.34, 0.8]].forEach(function (h) {
       c.fillStyle = '#f2e2c4'; c.fillRect(W * h[0], H * h[1], 20, 14);
-      c.fillStyle = '#b34a32'; c.beginPath();
+      c.fillStyle = '#a87e34'; c.beginPath();
       c.moveTo(W * h[0] - 3, H * h[1]); c.lineTo(W * h[0] + 10, H * h[1] - 11);
       c.lineTo(W * h[0] + 23, H * h[1]); c.closePath(); c.fill();
       c.fillStyle = '#ffd97a'; c.fillRect(W * h[0] + 6, H * h[1] + 5, 5, 5);

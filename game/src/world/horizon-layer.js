@@ -4,11 +4,11 @@
 SR.register('horizon-layer', {
   build: function (ctx) {
     var rng = SR.get('rng-seeded').make(2026);
-    var silMat = new THREE.MeshBasicMaterial({ color: 0x5a4a72, fog: false });
-    var silMat2 = new THREE.MeshBasicMaterial({ color: 0x7a5a7e, fog: false });
+    var silMat = new THREE.MeshBasicMaterial({ color: 0x14453c, fog: false });
+    var silMat2 = new THREE.MeshBasicMaterial({ color: 0x1d5c46, fog: false });
     for (var i = 0; i < 14; i++) {
       var ang = i / 14 * Math.PI * 2 + rng() * 0.25;
-      var rad = 205 + rng() * 55, h = 16 + rng() * 26, r = 26 + rng() * 30;
+      var rad = 195 + rng() * 55, h = 24 + rng() * 32, r = 28 + rng() * 32;
       var isl = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7),
         i % 2 ? silMat : silMat2);
       isl.position.set(Math.cos(ang) * rad, h / 2 - 4, Math.sin(ang) * rad);
@@ -21,21 +21,20 @@ SR.register('horizon-layer', {
         ctx.scene.add(beacon);
       }
     }
-    // far ships: dark hull + cream sail silhouettes on the horizon
+    // far longboats: dark hull + thatch canopy silhouettes
     ctx.refs.farShips = [];
     for (var s = 0; s < 7; s++) {
       var ship = new THREE.Group();
       var hull = new THREE.Mesh(new THREE.BoxGeometry(9, 1.6, 2.2),
         new THREE.MeshBasicMaterial({ color: 0x3d3049, fog: false }));
       hull.position.y = 0.8; ship.add(hull);
-      var sailGeo = new THREE.BufferGeometry();
-      sailGeo.setAttribute('position', new THREE.Float32BufferAttribute([
-        0, 11, 0, 0, 1.6, 0, 5.5, 1.8, 0,
-        0, 9.5, 0, -4.2, 1.8, 0, 0, 1.6, 0], 3));
-      sailGeo.computeVertexNormals();
-      var sail = new THREE.Mesh(sailGeo, new THREE.MeshBasicMaterial({
-        color: 0xf5ead2, fog: false, side: THREE.DoubleSide }));
-      ship.add(sail);
+      var canopy = new THREE.Mesh(new THREE.CylinderGeometry(2.0, 2.0, 6.5, 9, 1, false, 0, Math.PI),
+        new THREE.MeshBasicMaterial({ color: 0xc9a24d, fog: false, side: THREE.DoubleSide }));
+      canopy.rotation.z = Math.PI / 2; canopy.rotation.y = Math.PI / 2;
+      canopy.position.y = 1.7; ship.add(canopy);
+      var lampB = new THREE.Mesh(new THREE.SphereGeometry(0.8, 8, 6),
+        new THREE.MeshBasicMaterial({ color: 0xffd97a, fog: false }));
+      lampB.position.set(4.6, 2.6, 0); ship.add(lampB);
       var a2 = s / 7 * Math.PI * 2 + 0.5 + rng() * 0.3;
       var r2 = 155 + rng() * 40;
       ship.position.set(Math.cos(a2) * r2, 0, Math.sin(a2) * r2);

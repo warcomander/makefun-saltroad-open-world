@@ -12,10 +12,11 @@ SR.register('sluice-gates', {
       var grp = new THREE.Group(); grp.position.set(x, 0.4, z);
       grp.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x) + Math.PI / 2;
       grp.scale.setScalar(0.88);
-      grp.add(g.box(0.7, 6.4, 0.7, 0x5d4028, -2.6, 3.2, 0));
-      grp.add(g.box(0.7, 6.4, 0.7, 0x5d4028, 2.6, 3.2, 0));
+      grp.add(g.cyl(0.42, 0.48, 6.4, 0x7a9a3a, -2.6, 3.2, 0, 8));
+      grp.add(g.cyl(0.42, 0.48, 6.4, 0x7a9a3a, 2.6, 3.2, 0, 8));
       grp.add(g.box(6.2, 0.8, 0.9, 0x6b4a2f, 0, 6.4, 0));
-      var board = g.box(4.6, 3.6, 0.35, 0x8a5f36, 0, s.open ? 3.4 : 1.7, 0);
+      var sroof = g.cone(4.4, 1.5, 0xa87e34, 0, 7.5, 0, 4); sroof.rotation.y = Math.PI / 4; sroof.scale.z = 0.42; grp.add(sroof);
+      var board = g.box(4.6, 3.6, 0.35, 0xd9a84d, 0, s.open ? 3.4 : 1.7, 0);
       grp.add(board);
       for (var p = 0; p < 5; p++) grp.add(g.box(0.16, 3.6, 0.42, 0x5d4028, -1.8 + p * 0.9, board.position.y, 0));
       var wheel = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.16, 8, 18),

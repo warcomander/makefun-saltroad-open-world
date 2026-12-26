@@ -1,40 +1,31 @@
-// Shot 2 SAIL UNDER THE ARCH: the skiff under full sail passing
-// beneath the giant Whale Rib Arch gate in the channel south-west
-// of Whalebone — nested ribs dominate the frame like a gatehouse,
-// keeper aboard at the stern large with face + lantern turned 3/4
-// to camera, thin foam wake astern, flat orange route discs on
-// the water leading through the arch to the Whalebone light.
-// No dock, no sluice wheel in the foreground. Task chip,
-// destination pill and toast all say the same place.
+// Shot 2 DISCOVERY: keeper big under the mangrove root gate (roots frame the
+// shot), Whalebone village + task below, flooded road home left,
+// skiff waiting. The inversion from a second angle. Bright azure
+// day sky; HUD mid-journey (oil 64, daylight 63, 11/36, 1/6 lit).
 SR.register('shot-whale-discovery', {
   stage: function (ctx) {
     var d = SR.get('world-data');
-    var ct = SR.get('contract-ledger-24').forVillage('v-whale')[0];
-    ctx.state.task = d.VILLAGES[3]; ctx.state.cargo = ct.cargo;
-    ctx.state.cargoType = ct.cargoType; ctx.state.contractPay = ct.pay;
-    ctx.state.found = 11;
-    ctx.state.tide = 3; ctx.state.wind = 1;
-    ctx.state.floodedHome = 'cross-10'; ctx.state.drained = 'cross-5';
-    ctx.state.mode = 'sail'; ctx.state.moving = false;
+    ctx.state.task = d.VILLAGES[3]; ctx.state.cargo = 8;
+    ctx.state.floodedHome = 'cross-4'; ctx.state.drained = 'cross-5';
+    ctx.state.moving = true;
+    ctx.state.day = 1; ctx.state.tide = 3; ctx.state.wind = 1;
+    ctx.state.oil = 64; ctx.state.hull = 84; ctx.state.daylight = 63;
+    ctx.state.salvage = 79; ctx.state.found = 11;
+    ctx.state.delivered = ['v-brine'];
+    SR.get('sky-sunset').setMood(ctx, 'day');
+    ctx.placeKeeper(-40, -15.5, -0.5, 2.6);
+    ctx.placeSkiff(-22, -12, 1.9);
     SR.get('state-machine').setPhase(ctx, 'explore');
-    // heading along the arch spine toward Whalebone (yaw 0.885),
-    // hull centred under the biggest rib, mast clear of the apex
-    ctx.placeSkiff(-46.0, -39.1, 0.42);
-    ctx.refs.skiff.scale.setScalar(1.72);
-    ctx.placeKeeper(-47.9, -40.4, -1.5, 2.05);
-    ctx.refs.keeper.scale.setScalar(1.85);
-    ctx.refs.keeperHead.rotation.y = -0.25;
-    ctx.setCam([-62.5, 7.8, -47.5], [-40.5, 5.9, -34.2]);
+    ctx.setCam([-52.5, 9.0, -1.5], [-27, 4.0, -27]);
+    SR.get('hud-banner').setDestination(ctx, 'Rootgate', 230);
     SR.get('hud-banner').setInversion(ctx,
       'THE ROAD HOME IS <b>UNDER WATER</b>');
     SR.get('lantern-route-ribbon').drawRoute(ctx,
-      [[-43.6, -36.8], [-40.5, -34.7], [-37.4, -32.6], [-34.3, -30.5]],
-      'water');
-    // the causeway under the arch is the flooded one being sailed
-    // over; the Whalebone-gull road beyond stays dry
-    SR.get('causeway-ribbons').setFlooded(ctx, 'cross-10', true);
+      [[-40, -15.5], [-34, -20], [-30, -24], [-18, -17], [-6, -12], [8, -7], [22, -15], [37, -25]]);
+    SR.get('causeway-ribbons').setFlooded(ctx, 'cross-1', false);
+    SR.get('causeway-ribbons').setFlooded(ctx, 'cross-4', true);
     SR.get('causeway-ribbons').setFlooded(ctx, 'cross-5', false);
-    ctx.toast('Landmark found: Whale Rib Arch (11/36) — +tide chart');
+    ctx.toast('Landmark found: Mangrove Root Gate (11/36) — +tide chart');
     ctx.refreshHud();
   }
 });

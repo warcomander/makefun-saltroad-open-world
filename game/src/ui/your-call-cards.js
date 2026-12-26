@@ -28,9 +28,10 @@ SR.register('your-call-cards', {
         c.strokeStyle = '#b34a32'; c.lineWidth = 6;
         c.beginPath(); c.arc(180, 52, 40, 0, 7); c.stroke();
       } else {
-        c.fillStyle = '#7a4a2a'; c.fillRect(120, 92, 120, 22);
-        c.fillStyle = '#f5ead2'; c.beginPath();
-        c.moveTo(180, 8); c.lineTo(180, 92); c.lineTo(252, 92); c.closePath(); c.fill();
+        c.fillStyle = '#7a4a2a'; c.fillRect(100, 92, 170, 22);
+        c.fillStyle = '#a87e34'; c.beginPath();
+        c.ellipse(185, 88, 62, 34, 0, Math.PI, 0); c.fill();
+        c.fillStyle = '#ffb03a'; c.beginPath(); c.arc(282, 72, 10, 0, 7); c.fill();
         c.strokeStyle = '#eaf6f4'; c.lineWidth = 5;
         c.beginPath(); c.moveTo(20, 122); c.quadraticCurveTo(90, 104, 160, 122);
         c.quadraticCurveTo(240, 140, 340, 118); c.stroke();

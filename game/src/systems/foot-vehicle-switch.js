@@ -4,7 +4,7 @@ SR.register('foot-vehicle-switch', {
   trySwitch: function (ctx) {
     var st = ctx.state, k = ctx.refs.keeper.position, s = ctx.refs.skiff.position;
     if (st.mode === 'foot' && SR.dist2d(k.x, k.z, s.x, s.z) < 9) {
-      st.mode = 'sail'; ctx.toast('Under sail — WASD steers, E steps ashore');
+      st.mode = 'sail'; ctx.toast('Underway — WASD rows, E steps ashore');
       SR.get('procedural-bells').play(ctx, 660);
       return true;
     }

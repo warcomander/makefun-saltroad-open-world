@@ -1,14 +1,14 @@
 // The archipelago itself: one heightfield from world-data, vertex
-// coloured sand -> grass -> rock -> salt so terrain reads at distance.
+// coloured mud -> jungle -> root -> thatch-pale so terrain reads at distance.
 SR.register('island-heightfield', {
   build: function (ctx) {
     var d = SR.get('world-data'), SIZE = 240, SEG = 120;
     var geo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG);
     geo.rotateX(-Math.PI / 2);
     var pos = geo.attributes.position, cols = [];
-    var sand = new THREE.Color(0xe0a84e), grass = new THREE.Color(0x1f7a26),
-        deep = new THREE.Color(0x14632a), rock = new THREE.Color(0x7d6a58),
-        salt = new THREE.Color(0xf2ead8), bed = new THREE.Color(0x1d5a66),
+    var sand = new THREE.Color(0xa9743a), grass = new THREE.Color(0x128a34),
+        deep = new THREE.Color(0x0a5c28), rock = new THREE.Color(0x4a3a28),
+        salt = new THREE.Color(0xd9c98a), bed = new THREE.Color(0x04382f),
         c = new THREE.Color();
     for (var i = 0; i < pos.count; i++) {
       var x = pos.getX(i), z = pos.getZ(i), h = d.heightAt(x, z);

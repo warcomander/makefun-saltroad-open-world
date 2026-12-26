@@ -5,8 +5,8 @@ SR.register('cloud-drift', {
   build: function (ctx) {
     var rng = SR.get('rng-seeded').make(99);
     ctx.refs.clouds = [];
-    var palette = [0xffe8d2, 0xffc4a3, 0xe8b8c8, 0xc9a0c0, 0xffb98a];
-    for (var i = 0; i < 30; i++) {
+    var palette = [0xf7d9a8, 0xf2a65c, 0xe88a7a, 0xc97ab0, 0xffe3b3];
+    for (var i = 0; i < 40; i++) {
       var grp = new THREE.Group();
       var mat = new THREE.MeshLambertMaterial({
         color: palette[i % palette.length], transparent: true, opacity: 0.94 });

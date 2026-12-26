@@ -1,4 +1,4 @@
-// 36 named villagers, six per lighthouse village. Each one waits on
+// 36 named villagers, six per banyan-lantern village. Each one waits on
 // a specific cargo and pays a personal bonus on delivery, so the
 // contract board and the debrief can name who the road was for.
 SR.register('villager-roster-36', (function () {

@@ -1,6 +1,7 @@
-// Day-3 storm weather: slanted rain streaks + the sluice flood wave
-// (teal wall, white crest, spray) that bursts through an opened gate
-// and floods the road home. Hidden until the storm staging calls it.
+// Storm weather: slanted rain streaks + the sluice flood wave (teal
+// wall, white crest, spray) that bursts through an opened gate and
+// floods the road home. Hidden until the storm staging calls it, so
+// the sluice shot reads as weather, not just a darker sky.
 SR.register('storm-weather', {
   build: function (ctx) {
     var rng = SR.get('rng-seeded').make(4242);
@@ -48,7 +49,7 @@ SR.register('storm-weather', {
     w.visible = true;
     w.position.set(s.x + 3.2, 0.85, s.z + 3.8);
     w.rotation.y = s.group.rotation.y;
-    w.scale.set(1.55, 1.5, 1.55);
+    w.scale.set(1.3, 1.25, 1.3);
     // foam rush under the wave, gate board fully raised
     s.foam.visible = true; s.foam.scale.set(1.7, 1.9, 1);
     s.board.position.y = 4.1;

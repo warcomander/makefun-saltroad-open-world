@@ -6,8 +6,8 @@ SR.register('toast-discovery', {
     ctx.hud.appendChild(el); ctx.refs.toast = el;
     var hint = document.createElement('div');
     hint.id = 'hint'; hint.className = 'panel';
-    hint.innerHTML = 'WASD walk / sail &middot; drag mouse: camera<br>' +
-      'E board skiff / sluice &middot; B contracts &middot; T atlas &middot; M sound';
+    hint.innerHTML = 'WASD walk / row &middot; drag mouse: camera<br>' +
+      'E board longboat / sluice &middot; B contracts &middot; T atlas &middot; M sound';
     ctx.hud.appendChild(hint);
   },
   show: function (ctx, text) {

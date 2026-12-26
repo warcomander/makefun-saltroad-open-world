@@ -1,8 +1,7 @@
-// Curved stone causeways between islands, built as arc segments so
-// the road bends across the frame and reads in 3 seconds. Dry decks
-// sit pale above water with plank ties; flooded decks sink dark
-// under the surface with white foam edges. That contrast IS the
-// inversion, readable in a still.
+// Curved BAMBOO causeways between delta islands: golden plank decks
+// on visible stilts, green bamboo rails, dark plank ties every
+// segment. Flooded decks sink dark under emerald water with white
+// foam edges. That contrast IS the inversion, readable in a still.
 SR.register('causeway-ribbons', {
   arcPoint: function (c, i, t) {
     var d = SR.get('world-data'), a = d.island(c.a), b = d.island(c.b);
@@ -27,15 +26,24 @@ SR.register('causeway-ribbons', {
         var segLen = SR.dist2d(p0.x, p0.z, p1.x, p1.z) + 0.8;
         var yaw = -Math.atan2(p1.z - p0.z, p1.x - p0.x);
         var deckY = 0.92 + Math.sin(Math.PI * tm) * 0.5;
-        var deck = g.box(segLen, 0.65, 4.8, flooded ? 0x3f5452 : 0xe3cf9f,
+        var deck = g.box(segLen, 0.55, 4.8, flooded ? 0x2e4a3a : 0xd9a84d,
           pm.x, deckY, pm.z);
         deck.rotation.y = yaw; grp.add(deck); decks.push(deck);
-        var tie = g.box(0.55, 0.14, 5.0, 0x8a6a44, pm.x, deckY + 0.38, pm.z);
-        tie.rotation.y = yaw; grp.add(tie);
+        [0.22, 0.72].forEach(function (ft) {
+          var tx = SR.lerp(p0.x, p1.x, ft), tz = SR.lerp(p0.z, p1.z, ft);
+          var tie = g.box(0.5, 0.16, 5.0, 0x6b4a2f, tx, deckY + 0.34, tz);
+          tie.rotation.y = yaw; grp.add(tie);
+        });
         [-1, 1].forEach(function (side) {
-          var edge = g.box(segLen, 0.85, 0.5, 0x8a7f72,
-            pm.x + pm.px * 2.35 * side, deckY + 0.1, pm.z + pm.pz * 2.35 * side);
-          edge.rotation.y = yaw; grp.add(edge);
+          var rail = g.box(segLen, 0.34, 0.34, 0x7a9a3a,
+            pm.x + pm.px * 2.35 * side, deckY + 1.05, pm.z + pm.pz * 2.35 * side);
+          rail.rotation.y = yaw; grp.add(rail);
+          if (s % 2 === 0) {
+            grp.add(g.cyl(0.17, 0.2, deckY + 2.6, 0x5d7a2e,
+              pm.x + pm.px * 2.35 * side, deckY - 0.6, pm.z + pm.pz * 2.35 * side, 7));
+            grp.add(g.cyl(0.15, 0.18, deckY + 2.2, 0x6b4a2f,
+              pm.x + pm.px * 1.9 * side, deckY - 0.9, pm.z + pm.pz * 1.9 * side, 7));
+          }
           var foamStrip = g.box(segLen, 0.1, 0.85, 0xeaf6f4,
             pm.x + pm.px * 2.7 * side, 0.5, pm.z + pm.pz * 2.7 * side);
           foamStrip.rotation.y = yaw; foam.add(foamStrip);
@@ -44,31 +52,7 @@ SR.register('causeway-ribbons', {
       grp.position.y = flooded ? -1.28 : 0;
       foam.visible = flooded;
       ctx.scene.add(grp); ctx.scene.add(foam);
-      // Banked flood: once a sluice drains this road, the held-back
-      // flood stands deep blue along the far flank while the near
-      // flank is exposed dry sand — the inversion split by the deck
-      // itself, readable in a still, not only in the banner text.
-      var bank = new THREE.Group();
-      for (var bs = 0; bs < SEGS; bs++) {
-        var bt = (bs + 0.5) / SEGS, bp = self.arcPoint(c, ci, bt);
-        var b0 = self.arcPoint(c, ci, bs / SEGS);
-        var b1 = self.arcPoint(c, ci, (bs + 1) / SEGS);
-        var blen = SR.dist2d(b0.x, b0.z, b1.x, b1.z) + 0.9;
-        var byaw = -Math.atan2(b1.z - b0.z, b1.x - b0.x);
-        var floodSheet = g.box(blen, 0.18, 17, 0x032f52,
-          bp.x - bp.px * 10.5, 0.72, bp.z - bp.pz * 10.5);
-        floodSheet.rotation.y = byaw; bank.add(floodSheet);
-        var foamLine = g.box(blen, 0.12, 0.8, 0xeaf6f4,
-          bp.x - bp.px * 2.75, 0.72, bp.z - bp.pz * 2.75);
-        foamLine.rotation.y = byaw; bank.add(foamLine);
-        var dryFlat = g.box(blen, 0.14, 8.5, 0xe8cf96,
-          bp.x + bp.px * 6.4, 0.56, bp.z + bp.pz * 6.4);
-        dryFlat.rotation.y = byaw; bank.add(dryFlat);
-      }
-      bank.visible = false;
-      ctx.scene.add(bank);
-      ctx.refs.causeways[c.id] = { group: grp, foam: foam, decks: decks,
-        bank: bank };
+      ctx.refs.causeways[c.id] = { group: grp, foam: foam, decks: decks };
     });
   },
   setFlooded: function (ctx, crossingId, flooded) {
@@ -76,13 +60,9 @@ SR.register('causeway-ribbons', {
     road.group.position.y = flooded ? -1.28 : 0;
     road.foam.visible = flooded;
     road.decks.forEach(function (deck) {
-      deck.material.color.setHex(flooded ? 0x3f5452 : 0xe3cf9f);
+      deck.material.color.setHex(flooded ? 0x2e4a3a : 0xd9a84d);
     });
     var ribbon = SR.get('lantern-route-ribbon');
     if (ribbon && ribbon.setFloodedPosts) ribbon.setFloodedPosts(ctx, crossingId, flooded);
-  },
-  setBanked: function (ctx, crossingId, banked) {
-    var road = ctx.refs.causeways[crossingId]; if (!road) return;
-    if (road.bank) road.bank.visible = !!banked;
   }
 });
